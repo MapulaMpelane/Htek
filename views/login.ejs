@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+
+  <link rel="shortcut icon" href="/img/softoweb.png">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/bootstrap.css">
+  <link rel="stylesheet" href="/css/animate.css">
+  <link rel="stylesheet" href="/css/custom.css">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: url('img/htsl.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .overlay {
+      height: 100%;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.3); /* dark overlay */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #contactSection {
+      background: none;
+      width: 100%;
+    }
+
+    label {
+      color: #fff;
+      font-weight: 500;
+      display: block;
+      text-align: left;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-group {
+      text-align: left;
+    }
+
+    .form-control {
+      background-color: rgba(255,255,255,0.9);
+    }
+
+    .text-right a {
+      color: #17a2b8;
+    }
+
+    .text-right a {
+      color: #05459e; /* brighter, more visible blue */
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <!-- LOGIN FORM -->
+    <section id="contactSection" class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-8">
+            <h2 class="mb-4 text-center text-white">Login</h2>
+            <form action="/api/users/login" method="POST" class="wow fadeInUpBig" data-wow-duration="1.5s">
+              <div class="form-group">
+                <label for="username">Username:</label>
+                <input
+                  type="text"
+                  id="username"
+                  name="email"
+                  class="form-control"
+                  placeholder="Enter your username"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="password">Password:</label>
+                <div style="position: relative;">
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Enter your password"
+                    required
+                  />
+                  <span onclick="togglePassword()" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; color: #666;" id="toggleIcon">
+                    👁️
+                  </span>
+                </div>
+              </div>
+
+
+              <div class="form-group text-right">
+                <a href="#" class="text-right">Forgot password?</a>
+              </div>
+
+              <div class="text-center mt-3">
+                <button type="submit" class="btn layer-btn">Login</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/jquery.min.js"></script>
+  <script src="/js/bootstrap.min.js"></script>
+  <script src="/js/popper.min.js"></script>
+  <script src="/js/font-awesome-pro.js"></script>
+  <script src="/js/wow.min.js"></script>
+  <script>
+    function togglePassword() {
+      const passwordInput = document.getElementById("password");
+      const toggleIcon = document.getElementById("toggleIcon");
+
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleIcon.textContent = "🙈"; // eye closed emoji
+      } else {
+        passwordInput.type = "password";
+        toggleIcon.textContent = "👁️"; // eye open emoji
+      }
+    }
+  </script>
+
+</body>
+</html>

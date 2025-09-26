@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WX55TPFN53"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-WX55TPFN53');
+</script>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta http-equiv="X-UA-Compatible" content="ie=edge">
+   <link rel="shortcut icon" href="img/softoweb.png">
+   <!-- GOOGLE FONTS CDN LINK -->
+   <link rel="preconnect" href="https://fonts.gstatic.com">
+   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+   <!-- CSS LINK -->
+   <link rel="stylesheet" href="css/bootstrap.css">
+   <!-- AOS ANIAMATION PLUGIN -->
+   <link rel="stylesheet" href="css/animate.css">
+   <!-- OWL CAROUSEL PLUGIN -->
+   <link rel="stylesheet" href="css/owl.carousel.min.css">
+   <link rel="stylesheet" href="css/owl.theme.default.min.css">
+   <!-- MAGNIFIC POPUP PLUGIN -->
+   <link rel="stylesheet" href="css/magnific-popup.css">
+   <link rel="stylesheet" href="css/custom.css">
+    <script src="https://kit.fontawesome.com/0bee92f179.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+   <title>Employee</title>
+<style>
+.dashboard {
+  padding: 40px 20px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+header h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+.card {
+  flex: 1 1 250px;
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card h2 {
+  font-size: 2.2rem;
+  margin-top: 10px;
+  color: #4c6ef5;
+}
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #666;
+}
+.card small {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.charts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.chart-container {
+  flex: 1 1 calc(50% - 15px);
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  min-width: 0;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 300px !important;
+}
+
+.chart-container h3 {
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #222;
+}
+
+@media (max-width: 900px) {
+  .chart-container {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .metrics {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .charts {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .chart-container {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: unset !important;
+  }
+}
+</style>
+
+</head>
+<body>
+
+    <!-- ======================================== NAVIGRATION ======================================== -->
+   <nav id="navigration" class="navbar fixed-top p-0">
+      <div class="container">
+         <a href="index.html"><img src="img/logo.png" alt=""/></a> 
+         <div class="sidenav">
+            <div class="header">
+               <a class="logo d-lg-none" href="#">Hitek</a>
+               <a href="#" class="d-lg-none" id="showsidenav"><img src="img/icon/letter-x.png" alt=""> </a>
+            </div>
+            <ul class="mb-0">
+               <li class="nav-item"><a class="nav-link" href="/employee-home">Dashboard</a></li>
+               <!-- Only keeping Admin dropdown -->
+               <li class="nav-item dropdown">
+                  <a class="nav-link active" data-toggle="collapse" href="#adminMenu">Admin <i class="fal fa-angle-down"></i></a>
+                  <div id="adminMenu" class="dropdown-menus collapse">
+                     <a class="dropdown-item" href="/performance"><span>Rate Employee</span></a>
+                     <a class="dropdown-item" href="/employees-statistics"><span>Employee Stats</span></a>
+                     <a class="dropdown-item" href="/Resignation"><span>Manage Resignations</span></a>
+                     <a class="dropdown-item" href="/manage-employee"><span>Manage Employee</span></a>
+                  </div>
+               </li>
+            </ul>
+         </div>
+         <div id="hamburger" class="d-lg-none">
+            <img src="img/icon/menu.png" class="img01" alt="">
+         </div>
+      </div>
+   </nav>
+
+   <!-- ======================================== PAGE HEADER ======================================== -->
+   <section id="pageHeader">
+      <div class="overlay">
+         <div class="container">
+            <div class="row">
+               <div class="col">
+                  <div class="txt text-center">
+                     <div class="sec-header">
+                        <h2>Employee Statistics<span>.</span></h2>
+                        <p><a href="index.html">HOME</a> <span>/</span>Employees</p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <!-- ======================================== Statistics Metrics and Graphs ======================================== -->
+    <div class="dashboard">
+    <section class="metrics">
+      <div class="card">
+        <div class="card-title">Total Employees</div>
+        <h2 id="totalEmployees">Loading...</h2>
+      </div>
+      <div class="card">
+        <div class="card-title">Active Employees</div>
+        <h2 id="activeEmployees">Loading...</h2>
+      </div>
+      <div class="card">
+        <div class="card-title">Resigned Employees</div>
+        <h2 id="resignedEmployees">Loading...</h2>
+      </div>
+      <div class="card">
+        <div class="card-title">Most Common Job</div>
+        <h2 id="commonJob">Loading...</h2>
+      </div>
+      <div class="card">
+        <div class="card-title">Most Common Type</div>
+        <h2 id="commonType">Loading...</h2>
+      </div>
+      <div class="card">
+        <div class="card-title">Average Tenure</div>
+        <h2 id="avgTenure">Loading...</h2>
+        <small>Years</small>
+      </div>
+      <div class="card">
+        <div class="card-title">Avg Performance</div>
+        <h2 id="avgRating">Loading...</h2>
+        <small>Out of 5</small>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="chart-container">
+        <h3>Employee Growth Over Time</h3>
+        <canvas id="growthChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Resignation Trends</h3>
+        <canvas id="resignChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Gender Ratio Over Time</h3>
+        <canvas id="genderChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Employees by Province</h3>
+        <canvas id="provinceChart"></canvas>
+      </div>
+      
+      <div class="chart-container">
+        <h3>Gender Distribution</h3>
+        <canvas id="genderDistChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Age Group Distribution</h3>
+        <canvas id="ageGroupChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Employees by Department</h3>
+        <canvas id="departmentChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Training Participation by Dept</h3>
+        <canvas id="trainingChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Average Salary by Department</h3>
+        <canvas id="salaryChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Education Level Distribution</h3>
+        <canvas id="educationLevelChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Nationality Breakdown</h3>
+        <canvas id="nationalityChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Marital Status Distribution</h3>
+        <canvas id="maritalStatusChart"></canvas>
+      </div>
+    </section>
+  </div>
+
+   <!-- ======================================== SCROLL TO TOP ICON ======================================== -->
+   <a href="#" class="scroll-up">
+      <i class="fal fa-chevron-up"></i>
+   </a>
+
+   <script src="js/jquery.min.js"></script>
+   <script src="js/bootstrap.min.js"></script>
+   <script src="js/popper.min.js"></script>
+   <script src="js/font-awesome-pro.js"></script>
+   <!-- SCROLL ANIAMATION Plugin -->
+   <script src="js/wow.min.js"></script>
+   <!-- MIXIT UP Plugin -->
+   <script src="js/mixitup.min.js"></script>
+   <!-- MAGNIFIC POPUP Plugin -->
+   <script src="js/jquery.magnific-popup.min.js"></script>
+   <!-- CounterUp Plugin -->
+   <script src="js/jquery.counterup.min.js"></script>
+   <script src="js/jquery.waypoints.min.js"></script>
+   <!-- OWL CAROUSEL Plugin -->
+   <script src="js/owl.carousel.min.js"></script>
+   <script src="js/custom.js"></script>
+
+   <script>
+async function fetchAndRenderStats() {
+  try {
+    const [total, active, resigned, job, type, tenure, rating] = await Promise.all([
+      fetch('/api/employees-stats/total-employees').then(res => res.json()),
+      fetch('/api/employees-stats/active-employees').then(res => res.json()),
+      fetch('/api/employees-stats/resigned-employees').then(res => res.json()),
+      fetch('/api/employees-stats/most-common-job').then(res => res.json()),
+      fetch('/api/employees-stats/most-common-employment-type').then(res => res.json()),
+      fetch('/api/employees-stats/average-tenure').then(res => res.json()),
+      fetch('/api/employees-stats/average-rating').then(res => res.json())
+    ]);
+
+    document.getElementById('totalEmployees').innerText = total.count;
+    document.getElementById('activeEmployees').innerText = active.count;
+    document.getElementById('resignedEmployees').innerText = resigned.count;
+    document.getElementById('commonJob').innerText = job.position_title || 'N/A';
+    document.getElementById('commonType').innerText = type.employment_type || 'N/A';
+    document.getElementById('avgTenure').innerText = tenure.tenure || '0';
+    document.getElementById('avgRating').innerText = rating.rating || '0';
+  } catch (error) {
+    console.error('Error loading stats:', error);
+    // Set default values if API fails
+    document.getElementById('totalEmployees').innerText = '0';
+    document.getElementById('activeEmployees').innerText = '0';
+    document.getElementById('resignedEmployees').innerText = '0';
+    document.getElementById('commonJob').innerText = 'N/A';
+    document.getElementById('commonType').innerText = 'N/A';
+    document.getElementById('avgTenure').innerText = '0';
+    document.getElementById('avgRating').innerText = '0';
+  }
+}
+
+fetchAndRenderStats();
+</script>
+
+  <script>
+    // ========== Employee Growth ==========
+    async function renderGrowthChart() {
+      try {
+        const res = await fetch('/api/employees-stats/employee-growth');
+        const data = await res.json();
+
+        const labels = data.map(d => d.month);
+        const values = data.map(d => d.count);
+
+        new Chart(document.getElementById('growthChart'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{
+              label: 'New Employees',
+              data: values,
+              borderColor: '#4c6ef5',
+              backgroundColor: 'rgba(76, 110, 245, 0.1)',
+              fill: true,
+              tension: 0.4
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error rendering growth chart:', error);
+      }
+    }
+
+    // ========== Resignation Trends ==========
+    async function renderResignationChart() {
+      try {
+        const res = await fetch('/api/employees-stats/resignation-trends');
+        const data = await res.json();
+
+        const labels = data.map(d => d.month);
+        const values = data.map(d => d.count);
+
+        new Chart(document.getElementById('resignChart'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Resignations',
+              data: values,
+              backgroundColor: '#f03e3e'
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error rendering resignation chart:', error);
+      }
+    }
+
+    // ========== Gender Ratio ==========
+    async function renderGenderChart() {
+      try {
+        const res = await fetch('/api/employees-stats/gender-ratio');
+        const data = await res.json();
+
+        const labels = Object.keys(data);
+        const maleData = labels.map(month => data[month].male || 0);
+        const femaleData = labels.map(month => data[month].female || 0);
+
+        new Chart(document.getElementById('genderChart'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Male',
+                data: maleData,
+                borderColor: '#339af0',
+                backgroundColor: 'rgba(51, 154, 240, 0.1)',
+                fill: true
+              },
+              {
+                label: 'Female',
+                data: femaleData,
+                borderColor: '#e64980',
+                backgroundColor: 'rgba(230, 73, 128, 0.1)',
+                fill: true
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error rendering gender chart:', error);
+      }
+    }
+
+    // ========== Province Chart ==========
+    async function renderProvinceChart() {
+      try {
+        const res = await fetch('/api/employees-stats/employees-by-province');
+        const data = await res.json();
+
+        const labels = data.map(d => d.province);
+        const values = data.map(d => d.count);
+
+        new Chart(document.getElementById('provinceChart'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Employees',
+              data: values,
+              backgroundColor: '#22b8cf'
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error rendering province chart:', error);
+      }
+    }
+
+    // ========== Gender Distribution Chart ==========
+    async function renderGenderDistChart() {
+      try {
+        const res = await fetch('/api/employees-stats/gender-distribution');
+        const data = await res.json();
+        new Chart(document.getElementById('genderDistChart'), {
+          type: 'pie',
+          data: {
+            labels: data.map(d => d.gender),
+            datasets: [{ 
+              data: data.map(d => d.count), 
+              backgroundColor: ['#4dabf7', '#f783ac', '#ccc'] 
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'right',
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error rendering gender distribution chart:', error);
+      }
+    }
+
+    // ========== Age Groups Chart ==========
+    async function renderAgeGroupChart() {
+      try {
+        const res = await fetch('/api/employees-stats/age-distribution');
+        const data = await res.json();
+        new Chart(document.getElementById('ageGroupChart'), {
+          type: 'bar',
+          data: {
+            labels: Object.keys(data),
+            datasets: [{ 
+              label: 'Employees', 
+              data: Object.values(data), 
+              backgroundColor: '#339af0' 
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error rendering age group chart:', error);
+      }
+    }
+
+    // ========== Education Level Chart ==========
+    async function renderEducationLevelChart() {
+      try {
+        const res = await fetch('/api/employees-stats/education-level-distribution');
+        const data = await res.json();
+        new Chart(document.getElementById('educationLevelChart'), {
+          type: 'bar',
+          data: {
+            labels: data.map(d => d.level),
+            datasets: [{ 
+              label: 'Count', 
+              data: data.map(d => d.count), 
+              backgroundColor: '#82c91e' 
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error rendering education level chart:', error);
+      }
+    }
+
+    // ========== Nationality Chart ==========
+    async function renderNationalityChart() {
+      try {
+        const res = await fetch('/api/employees-stats/nationality-distribution');
+        const data = await res.json();
+        
+        const sortedData = data.sort((a, b) => b.count - a.count).slice(0, 10);
+        
+        new Chart(document.getElementById('nationalityChart'), {
+          type: 'doughnut',
+          data: {
+            labels: sortedData.map(d => d.nationality),
+            datasets: [{
+              data: sortedData.map(d => d.count),
+              backgroundColor: [
+                '#4dabf7', '#f783ac', '#82c91e', '#fcc419', '#ff922b',
+                '#e64980', '#91a7ff', '#74b816', '#15aabf', '#fab005'
+              ]
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'right'
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error rendering nationality chart:', error);
+      }
+    }
+
+    // ========== Marital Status Chart ==========
+    async function renderMaritalStatusChart() {
+      try {
+        const res = await fetch('/api/employees-stats/marital-status-distribution');
+        const data = await res.json();
+        
+        new Chart(document.getElementById('maritalStatusChart'), {
+          type: 'pie',
+          data: {
+            labels: data.map(d => d.status),
+            datasets: [{
+              data: data.map(d => d.count),
+              backgroundColor: [
+                '#4dabf7', '#f783ac', '#82c91e', '#fcc419', '#ff922b'
+              ]
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'right'
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error rendering marital status chart:', error);
+      }
+    }
+
+    // ========== Department Chart ==========
+    async function renderDepartmentChart() {
+      try {
+        const res = await fetch('/api/employees-stats/employees-by-department');
+        const data = await res.json();
+        
+        new Chart(document.getElementById('departmentChart'), {
+          type: 'bar',
+          data: {
+            labels: data.map(d => d.department),
+            datasets: [{
+              label: 'Employees',
+              data: data.map(d => d.count),
+              backgroundColor: '#4dabf7'
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error rendering department chart:', error);
+      }
+    }
+
+    // ========== Training Chart ==========
+    async function renderTrainingChart() {
+      try {
+        const res = await fetch('/api/employees-stats/training-participation');
+        const data = await res.json();
+        
+        new Chart(document.getElementById('trainingChart'), {
+          type: 'doughnut',
+          data: {
+            labels: data.map(d => d.department),
+            datasets: [{
+              data: data.map(d => d.count),
+              backgroundColor: ['#4dabf7', '#f783ac', '#82c91e', '#fcc419']
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'right'
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error rendering training chart:', error);
+      }
+    }
+
+    // ========== Salary Chart ==========
+    async function renderSalaryChart() {
+      try {
+        const res = await fetch('/api/employees-stats/average-salary');
+        const data = await res.json();
+        
+        new Chart(document.getElementById('salaryChart'), {
+          type: 'bar',
+          data: {
+            labels: data.map(d => d.department),
+            datasets: [{
+              label: 'Average Salary',
+              data: data.map(d => d.avgSalary),
+              backgroundColor: '#82c91e'
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error rendering salary chart:', error);
+      }
+    }
+
+    // ========== Render All Charts ==========
+    document.addEventListener('DOMContentLoaded', function() {
+      renderGrowthChart();
+      renderResignationChart();
+      renderGenderChart();
+      renderProvinceChart();
+      renderGenderDistChart();
+      renderAgeGroupChart();
+      renderEducationLevelChart();
+      renderNationalityChart();
+      renderMaritalStatusChart();
+      renderDepartmentChart();
+      renderTrainingChart();
+      renderSalaryChart();
+    });
+  </script>
+</body>
+</html>

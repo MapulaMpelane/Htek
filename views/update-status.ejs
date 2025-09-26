@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Status</title>
+  <link rel="stylesheet" href="/css/bootstrap.css">
+</head>
+<body class="container mt-5">
+  <h2>Update Status for <%= application.firstName %> <%= application.lastName %></h2>
+  
+  <form method="POST" action="/applications/update/<%= application.application_id %>">
+    <div class="form-group">
+      <label for="status">Status</label>
+      <select name="status" id="status" class="form-control">
+        <option value="Pending" <%= application.status === "Pending" ? "selected" : "" %>>Pending</option>
+        <option value="Accepted" <%= application.status === "Accepted" ? "selected" : "" %>>Accepted</option>
+        <option value="Rejected" <%= application.status === "Rejected" ? "selected" : "" %>>Rejected</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Save</button>
+    <a href="/applications" class="btn btn-secondary mt-3">Cancel</a>
+  </form>
+</body>
+</html>

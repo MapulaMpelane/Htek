@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WX55TPFN53"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-WX55TPFN53');
+</script>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta http-equiv="X-UA-Compatible" content="ie=edge">
+   <link rel="shortcut icon" href="img/softoweb.png">
+   <!-- GOOGLE FONTS CDN LINK -->
+   <link rel="preconnect" href="https://fonts.gstatic.com">
+   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+   <!-- CSS LINK -->
+   <link rel="stylesheet" href="css/bootstrap.css">
+   <!-- AOS ANIAMATION PLUGIN -->
+   <link rel="stylesheet" href="css/animate.css">
+   <!-- OWL CAROUSEL PLUGIN -->
+   <link rel="stylesheet" href="css/owl.carousel.min.css">
+   <link rel="stylesheet" href="css/owl.theme.default.min.css">
+   <!-- MAGNIFIC POPUP PLUGIN -->
+   <link rel="stylesheet" href="css/magnific-popup.css">
+   <link rel="stylesheet" href="css/custom.css">
+    <script src="https://kit.fontawesome.com/0bee92f179.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+   <title>Employee</title>
+<style>
+.dashboard {
+  padding: 40px 20px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+header h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+.card {
+  flex: 1 1 250px;
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card h2 {
+  font-size: 2.2rem;
+  margin-top: 10px;
+  color: #4c6ef5;
+}
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #666;
+}
+
+/* .charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+}
+
+.chart-container {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+} */
+ .charts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.chart-container {
+  flex: 1 1 calc(50% - 15px); /* Two charts per row with spacing */
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  min-width: 400px;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 300px !important;
+}
+
+.chart-container h3 {
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #222;
+}
+
+@media (max-width: 900px) {
+  .chart-container {
+    flex: 1 1 100%;
+  }
+}
+
+</style>
+
+</head>
+<body>
+
+
+
+    <!-- ======================================== NAVIGRATION ======================================== -->
+   <nav id="navigration" class="navbar fixed-top p-0">
+      <div class="container">
+         <!-- <a class="logo" href="#"><img src="img/logo.png" alt=""></a> -->
+         
+		       <a href="https://www.hiteknologysolutions.co.za/"><img src="img/logo.png" alt=""/></a> 
+         <div class="sidenav">
+            <div class="header">
+               <a class="logo d-lg-none" href="#">Hitek</a>
+               <a href="#" class="d-lg-none" id="showsidenav"><img src="img/icon/letter-x.png" alt=""> </a>
+            </div>
+            <ul class="mb-0">
+               <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+			     <li class="nav-item dropdown">
+                  <a class="nav-link" data-toggle="collapse" href="#menu2">Services <i class="fal fa-angle-down"></i></a>
+                  <div id="menu2" class="dropdown-menus collapse">
+                     <a class="dropdown-item" href="app.html"><span>Software and Web Development</span></a>
+                     <a class="dropdown-item" href="Data.html"><span>Data and Analytics</span></a>
+					 <a class="dropdown-item" href="digital.html"><span>Digital Marketing</span></a>
+					 <a class="dropdown-item" href="graphic.html"><span>Graphic Design</span></a>
+					 <a class="dropdown-item" href="tech.html"><span>Technical Support and Network</span></a>
+                <a class="dropdown-item" href="domain.html"><span>Domain and Email Registration</span></a>
+                <a class="dropdown-item" href="CCTVandAlarms.html"><span>CCTV and Alarm services</span></a>
+                <a class="dropdown-item" href="Consult.html"><span>Consulting Services</span></a>
+                 </div>
+               </li>
+              
+               <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+            </ul>
+         </div>
+          <!-- <button class="btn font-btn get-quote d-none d-md-block"><i class="fal fa-chevron-right"></i> <span>Get A Quote</span></button>-->
+         <div id="hamburger" class="d-lg-none">
+            <img src="img/icon/menu.png" class="img01" alt="">
+         </div>
+      </div>
+   </nav>
+
+   <!-- ======================================== PAGE HEADER ======================================== -->
+   <section id="pageHeader">
+      <div class="overlay">
+         <div class="container">
+            <div class="row">
+               <div class="col">
+                  <div class="txt text-center">
+                     <div class="sec-header">
+                        <h2>Employee Statistics<span>.</span></h2>
+                        <p><a href="index.html">HOME</a> <span>/</span>Employees</p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <!-- ======================================== Statistics Metrics and Graphs ======================================== -->
+    <div class="dashboard">
+    <!-- <header>
+      <h1>Employee Statistics</h1>
+    </header> -->
+
+    <!-- <section class="metrics">
+      <div class="card">Total Employees <h2>1,250</h2></div>
+      <div class="card">Active Employees <h2>980</h2></div>
+      <div class="card">Resigned Employees <h2>270</h2></div>
+      <div class="card">Most Common Job Position <h2>Software Developer</h2></div>
+      <div class="card">Most Common Employment Type <h2>Full-Time</h2></div>
+    </section> -->
+    <section class="metrics">
+  <div class="card">
+    <div class="card-title">Total Employees</div>
+    <h2>1,250</h2>
+  </div>
+  <div class="card">
+    <div class="card-title">Active Employees</div>
+    <h2>980</h2>
+  </div>
+  <div class="card">
+    <div class="card-title">Resigned Employees</div>
+    <h2>270</h2>
+  </div>
+  <div class="card">
+    <div class="card-title">Most Common Job Position</div>
+    <h2>Software Developer</h2>
+  </div>
+  <div class="card">
+    <div class="card-title">Most Common Employment Type</div>
+    <h2>Full-Time</h2>
+  </div>
+</section>
+
+
+    <section class="charts">
+      <div class="chart-container">
+        <h3>Employee Growth Over Time</h3>
+        <canvas id="growthChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Resignation Trends</h3>
+        <canvas id="resignChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Gender Ratio Over Time</h3>
+        <canvas id="genderChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Employees by Province</h3>
+        <canvas id="provinceChart"></canvas>
+      </div>
+    </section>
+  </div>
+
+
+
+
+
+   <!-- ======================================== SCROLL TO TOP ICON ======================================== -->
+   <a href="#" class="scroll-up">
+      <i class="fal fa-chevron-up"></i>
+   </a>
+
+
+   <script src="js/jquery.min.js"></script>
+   <script src="js/bootstrap.min.js"></script>
+   <script src="js/popper.min.js"></script>
+   <script src="js/font-awesome-pro.js"></script>
+   <!-- SCROLL ANIAMATION Plugin -->
+   <script src="js/wow.min.js"></script>
+   <!-- MIXIT UP Plugin -->
+   <script src="js/mixitup.min.js"></script>
+   <!-- MAGNIFIC POPUP Plugin -->
+   <script src="js/jquery.magnific-popup.min.js"></script>
+   <!-- CounterUp Plugin -->
+   <script src="js/jquery.counterup.min.js"></script>
+   <script src="js/jquery.waypoints.min.js"></script>
+   <!-- OWL CAROUSEL Plugin -->
+   <script src="js/owl.carousel.min.js"></script>
+   <script src="js/custom.js"></script>
+   <script>
+
+
+   </script>
+   <script>
+      // Employee Growth Over Time
+new Chart(document.getElementById('growthChart'), {
+  type: 'line',
+  data: {
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+    datasets: [{
+      label: 'New Employees',
+      data: [50, 70, 90, 60, 100, 80],
+      borderColor: '#4c6ef5',
+      fill: false,
+      tension: 0.4
+    }]
+  }
+});
+
+// Resignation Trends
+new Chart(document.getElementById('resignChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+    datasets: [{
+      label: 'Resignations',
+      data: [10, 20, 15, 25, 20, 18],
+      backgroundColor: '#f03e3e'
+    }]
+  }
+});
+
+// Gender Ratio Over Time
+new Chart(document.getElementById('genderChart'), {
+  type: 'line',
+  data: {
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+    datasets: [
+      {
+        label: 'Male',
+        data: [40, 50, 60, 70, 75, 80],
+        borderColor: '#339af0',
+        fill: true
+      },
+      {
+        label: 'Female',
+        data: [30, 35, 40, 45, 50, 55],
+        borderColor: '#e64980',
+        fill: true
+      }
+    ]
+  }
+});
+
+// Employees by Province
+new Chart(document.getElementById('provinceChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Gauteng', 'KZN', 'Western Cape', 'Free State', 'Limpopo'],
+    datasets: [{
+      label: 'Employees',
+      data: [400, 300, 200, 150, 100],
+      backgroundColor: '#22b8cf'
+    }]
+  }
+});
+
+   </script>
+   
+  
+
+
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WX55TPFN53"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-WX55TPFN53");
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="shortcut icon" href="img/softoweb.png" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&family=Teko:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="css/animate.css" />
+    <link rel="stylesheet" href="css/owl.carousel.min.css" />
+    <link rel="stylesheet" href="css/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="css/magnific-popup.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+    <script src="https://kit.fontawesome.com/0bee92f179.js" crossorigin="anonymous"></script>
+    <title>Rate Employee - Hitek</title>
+    <style>
+      .selected-value {
+        margin-top: 0.5rem;
+        font-weight: 500;
+        color: #333;
+      }
+
+      #star-rating i.checked {
+        color: gold;
+      }
+
+    </style>
+  </head>
+
+  <body>
+    <nav id="navigration" class="navbar fixed-top p-0">
+      <div class="container">
+         <a href="index.html"><img src="img/logo.png" alt=""/></a> 
+         <div class="sidenav">
+            <div class="header">
+               <a class="logo d-lg-none" href="#">Hitek</a>
+               <a href="#" class="d-lg-none" id="showsidenav"><img src="img/icon/letter-x.png" alt=""> </a>
+            </div>
+            <ul class="mb-0">
+               <li class="nav-item"><a class="nav-link" href="/employee-home">Dashboard</a></li>
+               <!-- Only keeping Admin dropdown -->
+               <li class="nav-item dropdown">
+                  <a class="nav-link active" data-toggle="collapse" href="#adminMenu">Admin <i class="fal fa-angle-down"></i></a>
+                  <div id="adminMenu" class="dropdown-menus collapse">
+                     <a class="dropdown-item" href="/performance"><span>Rate Employee</span></a>
+                     <a class="dropdown-item" href="/employees-statistics"><span>Employee Stats</span></a>
+                     <a class="dropdown-item" href="/Resignation"><span>Manage Resignations</span></a>
+                     <a class="dropdown-item" href="/manage-employee"><span>Manage Employee</span></a>
+                  </div>
+               </li>
+            </ul>
+         </div>
+         <div id="hamburger" class="d-lg-none">
+            <img src="img/icon/menu.png" class="img01" alt="">
+         </div>
+      </div>
+   </nav>
+
+    <section id="pageHeader">
+      <div class="overlay">
+        <div class="container">
+          <div class="row">
+            <div class="col">
+              <div class="txt text-center">
+                <div class="sec-header">
+                  <h2>Employee Performance Rating<span>.</span></h2>
+                  <p><a href="index.html">HOME</a> <span>/</span> Employee Performance Rating</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contactSection" class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-8 text-center">
+            <h2 class="mb-4 text-center">Employee Performance Rating</h2>
+            <form action="#" method="#">
+              
+              <div class="form-group">
+                <!-- <label for="email">Employee's Email:</label> -->
+                <input
+                  type="text"
+                  id="email"
+                  name="email"
+                  class="form-control"
+                  value="employee.example@gmail.com"
+                  disabled
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="reviewPeriod" class="float-start">Review Period:</label>
+                <select name="reviewPeriod" id="reviewPeriod" class="form-control" required>
+                  <option value="" disabled selected>Review Period</option>
+                  <option value="30">30 Days</option>
+                  <option value="60">60 Days</option>
+                  <option value="90">90 Days</option>
+                  <option value="120">120 Days</option>
+                  <option value="All">All Days</option>
+                </select>
+                <span id="selectedReviewPeriod" class="selected-value"></span>
+              </div>
+
+              <!-- <div class="form-group">
+                <label for="rating" class="float-start">Rating:</label>
+                <select name="rating" id="rating" class="form-control" required>
+                  <option value="" disabled selected>Rate</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+                <span id="selectedRating" class="selected-value"></span>
+              </div> -->
+
+              <div class="form-group">
+                <label class="float-start">Rating:</label>
+                <div id="star-rating" class="star-rating">
+                  <i class="fas fa-star" data-value="1"></i>
+                  <i class="fas fa-star" data-value="2"></i>
+                  <i class="fas fa-star" data-value="3"></i>
+                  <i class="fas fa-star" data-value="4"></i>
+                  <i class="fas fa-star" data-value="5"></i>
+                </div>
+                <input type="hidden" name="rating" id="rating" required />
+                <span id="selectedRating" class="selected-value"></span>
+              </div>
+
+              <div class="form-group">
+                <input
+                  type="text"
+                  id="reviewDate"
+                  name="reviewDate"
+                  class="form-control"
+                  placeholder="Review Date"
+                  onfocus="(this.type='date')"
+                  onblur="if(this.value===''){this.type='text'}"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn layer-btn">Submit</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    
+
+    <a href="#" class="scroll-up"><i class="fal fa-chevron-up"></i></a>
+
+    <!-- JavaScript Files -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/font-awesome-pro.js"></script>
+
+    <!-- Dropdown Display Logic -->
+    <!-- <script>
+      document.getElementById("reviewPeriod").addEventListener("change", function () {
+        const selected = this.options[this.selectedIndex].text;
+        document.getElementById("selectedReviewPeriod").textContent = `You selected: ${selected}`;
+      });
+
+      document.getElementById("rating").addEventListener("change", function () {
+        const selected = this.options[this.selectedIndex].text;
+        document.getElementById("selectedRating").textContent = `You rated: ${selected}`;
+      });
+    </script> -->
+
+    <!-- Dropdown Display Logic -->
+    <script>
+      document.getElementById("reviewPeriod").addEventListener("change", function () {
+        const selected = this.options[this.selectedIndex].text;
+        document.getElementById("selectedReviewPeriod").textContent = `You selected: ${selected}`;
+      });
+    </script>
+
+    <script>
+      document.querySelector("form").addEventListener("submit", function (e) {
+        const rating = document.getElementById("rating").value;
+        if (!rating) {
+          e.preventDefault(); // Prevent form submission
+          alert("Please provide a rating.");
+        }
+      });
+
+      // Set value when star is clicked
+      document.querySelectorAll("#star-rating i").forEach((star) => {
+        star.addEventListener("click", function () {
+          const value = this.getAttribute("data-value");
+          document.getElementById("rating").value = value;
+          document.getElementById("selectedRating").textContent = `You rated: ${value} star(s)`;
+          // Optionally highlight stars
+          document.querySelectorAll("#star-rating i").forEach((s, i) => {
+            s.classList.toggle("checked", i < value);
+          });
+        });
+      });
+    </script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const hamburger = document.getElementById('hamburger');
+        const sidenav = document.querySelector('.sidenav');
+        const closeBtn = document.getElementById('showsidenav');
+
+        hamburger.addEventListener('click', () => {
+          sidenav.classList.add('active'); // You need to define .active in your CSS
+        });
+
+        closeBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          sidenav.classList.remove('active');
+        });
+      });
+    </script>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/font-awesome-pro.js"></script>
+    <!-- SCROLL ANIAMATION Plugin -->
+    <script src="js/wow.min.js"></script>
+    <!-- MIXIT UP Plugin -->
+    <script src="js/mixitup.min.js"></script>
+    <!-- MAGNIFIC POPUP Plugin -->
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <!-- CounterUp Plugin -->
+    <script src="js/jquery.counterup.min.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <!-- OWL CAROUSEL Plugin -->
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/custom.js"></script>
+
+  </body>
+</html>

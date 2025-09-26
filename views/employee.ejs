@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WX55TPFN53"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-WX55TPFN53');
+</script>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta http-equiv="X-UA-Compatible" content="ie=edge">
+   <link rel="shortcut icon" href="img/softoweb.png">
+   <!-- GOOGLE FONTS CDN LINK -->
+   <link rel="preconnect" href="https://fonts.gstatic.com">
+   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+   <!-- CSS LINK -->
+   <link rel="stylesheet" href="css/bootstrap.css">
+   <!-- AOS ANIAMATION PLUGIN -->
+   <link rel="stylesheet" href="css/animate.css">
+   <!-- OWL CAROUSEL PLUGIN -->
+   <link rel="stylesheet" href="css/owl.carousel.min.css">
+   <link rel="stylesheet" href="css/owl.theme.default.min.css">
+   <!-- MAGNIFIC POPUP PLUGIN -->
+   <link rel="stylesheet" href="css/magnific-popup.css">
+   <link rel="stylesheet" href="css/custom.css">
+    <script src="https://kit.fontawesome.com/0bee92f179.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+   <title>Contact</title>
+   <style>
+
+</style>
+</head>
+<body>
+
+
+
+    <!-- ======================================== NAVIGRATION ======================================== -->
+   <nav id="navigration" class="navbar fixed-top p-0">
+      <div class="container">
+         <a href="index.html"><img src="img/logo.png" alt=""/></a> 
+         <div class="sidenav">
+            <div class="header">
+               <a class="logo d-lg-none" href="#">Hitek</a>
+               <a href="#" class="d-lg-none" id="showsidenav"><img src="img/icon/letter-x.png" alt=""> </a>
+            </div>
+            <ul class="mb-0">
+               <li class="nav-item"><a class="nav-link" href="/employee-home">Dashboard</a></li>
+               <!-- Only keeping Admin dropdown -->
+               <li class="nav-item dropdown">
+                  <a class="nav-link active" data-toggle="collapse" href="#adminMenu">Admin <i class="fal fa-angle-down"></i></a>
+                  <div id="adminMenu" class="dropdown-menus collapse">
+                     <a class="dropdown-item" href="/performance"><span>Rate Employee</span></a>
+                     <a class="dropdown-item" href="/employees-statistics"><span>Employee Stats</span></a>
+                     <a class="dropdown-item" href="/Resignation"><span>Manage Resignations</span></a>
+                     <a class="dropdown-item" href="/manage-employee"><span>Manage Employee</span></a>
+                  </div>
+               </li>
+            </ul>
+         </div>
+         <div id="hamburger" class="d-lg-none">
+            <img src="img/icon/menu.png" class="img01" alt="">
+         </div>
+      </div>
+   </nav>
+
+   <!-- ======================================== PAGE HEADER ======================================== -->
+   <section id="pageHeader">
+      <div class="overlay">
+         <div class="container">
+            <div class="row">
+               <div class="col">
+                  <div class="txt text-center">
+                     <div class="sec-header">
+                        <h2>Employees<span>.</span></h2>
+                        <p><a href="index.html">HOME</a> <span>/</span>Employees</p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <!-- ======================================== CONTACT SECTION ======================================== -->
+
+   <section id="contactSection" style="min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <!-- Image Upload -->
+        <div class="image-upload mb-4">
+          <label for="imageInput" class="image-label">
+            <div class="image-wrapper">
+              <img id="previewImage" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Upload" />
+              <span class="plus-icon">+</span>
+            </div>
+          </label>
+          <input type="file" id="imageInput" name="photo" accept="image/*" style="display: none;" />
+        </div>
+
+        
+
+        <!-- Form -->
+        <form action="/api/employees/addTempEmployee" method="POST" class="wow fadeInUpBig" data-wow-duration="1.5s">
+          <div class="form-row justify-content-center">
+            <div class="form-group col-md-6">
+              <input type="text" name="first_name" class="form-control" placeholder="First Name" required>
+            </div>
+
+            <div class="form-group col-md-6">
+              <input type="text" name="last_name" class="form-control" placeholder="Last Name" required>
+            </div>
+
+            <div class="form-group col-md-6">
+              <input type="text" name="id_number" class="form-control" placeholder="ID" required>
+            </div>
+
+            <div class="form-group col-md-6">
+              <input type="text" name="gender" class="form-control" placeholder="Gender" required>
+            </div>
+
+            <div class="form-group col-md-6">
+              <input name="email" type="email" class="form-control" placeholder="Email Address" required>
+            </div>
+
+            <div class="form-group col-md-6 position-relative">
+              <input id="phone" name="phone_number" type="text" class="form-control" placeholder="Phone Number" required>
+              <div id="phoneError" class="tooltip-error" style="display: none;">
+                <span class="icon">!</span> Please enter a valid phone number (digits only).
+                <div class="arrow-down"></div>
+              </div>
+            </div>
+
+            <div class="form-group col-md-6">
+              <input name="marital_status" type="text" class="form-control" placeholder="Marital Status" required>
+            </div>
+
+            <div class="form-group col-md-6">
+              <input name="address" type="text" class="form-control" placeholder="Address" required>
+            </div>
+
+            <div class="form-group col-md-6">
+              <input name="nationality" type="text" class="form-control" placeholder="Nationality" required>
+            </div>
+
+            <div class="form-group">
+              <input
+                type="text"
+                id="date_of_birth"
+                name="date_of_birth"
+                class="form-control"
+                placeholder="Select Date of Birth"
+                onfocus="(this.type='date')"
+                onblur="if(this.value===''){this.type='text'}"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <input
+                type="text"
+                id="endDate"
+                name="hire_date"
+                class="form-control"
+                placeholder="Select Hire Date"
+                onfocus="(this.type='date')"
+                onblur="if(this.value===''){this.type='text'}"
+                required
+              />
+            </div>
+
+          </div>
+          <button type="submit" class="btn layer-btn">Next</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- ======================================== FOOTER SECTION ======================================== -->
+   
+
+
+
+   <!-- ======================================== SCROLL TO TOP ICON ======================================== -->
+   <a href="#" class="scroll-up">
+      <i class="fal fa-chevron-up"></i>
+   </a>
+
+
+   <script src="js/jquery.min.js"></script>
+   <script src="js/bootstrap.min.js"></script>
+   <script src="js/popper.min.js"></script>
+   <script src="js/font-awesome-pro.js"></script>
+   <!-- SCROLL ANIAMATION Plugin -->
+   <script src="js/wow.min.js"></script>
+   <!-- MIXIT UP Plugin -->
+   <script src="js/mixitup.min.js"></script>
+   <!-- MAGNIFIC POPUP Plugin -->
+   <script src="js/jquery.magnific-popup.min.js"></script>
+   <!-- CounterUp Plugin -->
+   <script src="js/jquery.counterup.min.js"></script>
+   <script src="js/jquery.waypoints.min.js"></script>
+   <!-- OWL CAROUSEL Plugin -->
+   <script src="js/owl.carousel.min.js"></script>
+   <script src="js/custom.js"></script>
+   <script>
+
+
+   </script>
+   <script>
+document.querySelector("form").addEventListener("submit", function(e) {
+  const phoneInput = document.getElementById("phone");
+  const phoneError = document.getElementById("phoneError");
+  const phoneValue = phoneInput.value.trim();
+
+  const isValidPhone = /^\d+$/.test(phoneValue);
+
+  if (!isValidPhone) {
+    e.preventDefault();
+    phoneError.style.display = "flex";
+    phoneInput.classList.add("is-invalid");
+  } else {
+    phoneError.style.display = "none";
+    phoneInput.classList.remove("is-invalid");
+  }
+});
+
+
+</script>
+
+<script>
+  const imageInput = document.getElementById("imageInput");
+  const previewImage = document.getElementById("previewImage");
+
+  imageInput.addEventListener("change", function () {
+    const file = this.files[0];
+    if (file) {
+      previewImage.src = URL.createObjectURL(file);
+    }
+  });
+</script>
+
+
+</body>
+</html>

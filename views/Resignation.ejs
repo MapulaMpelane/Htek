@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-WX55TPFN53"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-WX55TPFN53");
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="shortcut icon" href="img/softoweb.png" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&family=Teko:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="css/animate.css" />
+    <link rel="stylesheet" href="css/owl.carousel.min.css" />
+    <link rel="stylesheet" href="css/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="css/magnific-popup.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+    <script
+      src="https://kit.fontawesome.com/0bee92f179.js"
+      crossorigin="anonymous"
+    ></script>
+    <!-- <script src="script.js"></script> -->
+    <title>Education Details</title>
+    <style>   
+
+</style>
+  </head>
+  <body>
+    <nav id="navigration" class="navbar fixed-top p-0">
+      <div class="container">
+         <a href="index.html"><img src="img/logo.png" alt=""/></a> 
+         <div class="sidenav">
+            <div class="header">
+               <a class="logo d-lg-none" href="#">Hitek</a>
+               <a href="#" class="d-lg-none" id="showsidenav"><img src="img/icon/letter-x.png" alt=""> </a>
+            </div>
+            <ul class="mb-0">
+               <li class="nav-item"><a class="nav-link" href="/employee-home">Dashboard</a></li>
+               <!-- Only keeping Admin dropdown -->
+               <li class="nav-item dropdown">
+                  <a class="nav-link active" data-toggle="collapse" href="#adminMenu">Admin <i class="fal fa-angle-down"></i></a>
+                  <div id="adminMenu" class="dropdown-menus collapse">
+                     <a class="dropdown-item" href="/performance"><span>Rate Employee</span></a>
+                     <a class="dropdown-item" href="/employees-statistics"><span>Employee Stats</span></a>
+                     <a class="dropdown-item" href="/Resignation"><span>Manage Resignations</span></a>
+                     <a class="dropdown-item" href="/manage-employee"><span>Manage Employee</span></a>
+                  </div>
+               </li>
+            </ul>
+         </div>
+         <div id="hamburger" class="d-lg-none">
+            <img src="img/icon/menu.png" class="img01" alt="">
+         </div>
+      </div>
+    </nav>
+
+    <section id="pageHeader">
+      <div class="overlay">
+        <div class="container">
+          <div class="row">
+            <div class="col">
+              <div class="txt text-center">
+                <div class="sec-header">
+                  <h2>Employee Resignation<span>.</span></h2>
+                  <p>
+                    <a href="index.html">HOME</a> <span>/</span> Resignation
+                    Details
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contactSection" class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-8 text-center">
+            <form action="/api/resign" method="POST">
+                <h2>Employee Resign Requests</h2>
+              
+
+              <!-- <div class="form-group">
+                <input
+                  type="text"
+                  id="firstname"
+                  class="form-control"
+                  readonly
+                  placeholder="FirstName"
+                  required
+                />
+              </div> -->
+
+              <!-- <div class="form-group">
+                <input
+                  type="text"
+                  id="lastname"
+                  name="lastname"
+                  class="form-control"
+                  placeholder="LastName"
+                  required
+                />
+              </div> -->
+
+              <div class="form-group">
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-control"
+                  placeholder="Email Address"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="eligible_for_rehire" class="float-start">Eligible for Rehire:</label>
+
+                <select name="eligible_for_rehire" id="eligible_for_rehire" class="form-control" required>
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </select>
+              </div>
+
+              <div id="rehireSelection" class="mt-2 text-primary fw-bold"></div>
+
+               <!-- Date of Resignation -->
+          <div class="form-group">
+            <input
+              type="text"
+              id="resignationDate"
+              name="exit_date"
+              class="form-control"
+              placeholder="Last working Date"
+              onfocus="(this.type='date')"
+              onblur="if(this.value===''){this.type='text'}"
+              required
+            />
+          </div>
+
+
+
+          <!-- Last Working Date
+          <div class="form-group">
+            <input
+              type="text"
+              id="lastDate"
+              name="lastDate"
+              class="form-control"
+              placeholder="Last Working Date"
+              onfocus="(this.type='date')"
+              onblur="if(this.value===''){this.type='text'}"
+              required
+            />
+          </div> -->
+
+          <!-- Reason for Leaving -->
+          <!-- <div class="form-group">
+            <label for="resignationLetter" class="float-start">Reason for Leaving:</label>
+            <select name="reason" id="reason" class="form-control"  required>
+              <option value="" disabled selected>Reason for Leaving</option>
+              <option value="Continuing Education">Continuing Education</option>
+              <option value="Career growth opportunity">Career growth opportunity</option>
+              <option value="Family or Personal Circumstances">Family or Personal Circumstances</option>
+              <option value="Change of Career or Industry">Change of Career or Industry</option>
+              <option value="Other">Other</option>
+            </select>
+          </div> -->
+           <div class="form-group ">
+              <textarea  
+                name="reason" 
+                class="form-control" 
+                rows="8" cols="80" 
+                placeholder="Reason for leaving" 
+                required></textarea>
+            </div>
+        
+
+          <!-- Resignation Letter Upload -->
+          <!-- <div class="form-group">
+            <label for="resignationLetter" class="float-start">Upload Resignation Letter (PDF/DOC):</label>
+            <input
+              type="file"
+              id="resignationLetter"
+              name="resignationLetter"
+              class="form-control"
+              accept=".pdf,.doc,.docx"
+              required
+            />
+          </div> -->
+
+          <!-- Disable Attendance Checkbox -->
+          <!-- <div class="form-check">
+            <input type="checkbox" id="disableAttendance" name="disableAttendance" class="form-check-input" />
+            <label for="disableAttendance" class="form-check-label">Disable Attendance</label>
+          </div> -->
+
+              <button type="submit" class="btn layer-btn">Submit</button>
+              <button type="submit" class="btn layer-btn">Cancel</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a href="https://wa.me/27711234567" class="whatsapp-float" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    
+
+    <a href="#" class="scroll-up"><i class="fal fa-chevron-up"></i></a>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/font-awesome-pro.js"></script>
+    
+    <!-- <script>
+    // Optional: Alert if resignation letter not uploaded
+    document.getElementById("resignForm").addEventListener("submit", function (e) {
+      const file = document.getElementById("resignationLetter").files[0];
+      if (!file) {
+        alert("Please upload your resignation letter.");
+        e.preventDefault();
+      }
+    });
+  </script> -->
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const hamburger = document.getElementById('hamburger');
+        const sidenav = document.querySelector('.sidenav');
+        const closeBtn = document.getElementById('showsidenav');
+
+        hamburger.addEventListener('click', () => {
+          sidenav.classList.add('active'); // You need to define .active in your CSS
+        });
+
+        closeBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          sidenav.classList.remove('active');
+        });
+      });
+    </script>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/font-awesome-pro.js"></script>
+    <!-- SCROLL ANIAMATION Plugin -->
+    <script src="js/wow.min.js"></script>
+    <!-- MIXIT UP Plugin -->
+    <script src="js/mixitup.min.js"></script>
+    <!-- MAGNIFIC POPUP Plugin -->
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <!-- CounterUp Plugin -->
+    <script src="js/jquery.counterup.min.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <!-- OWL CAROUSEL Plugin -->
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/custom.js"></script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const select = document.getElementById('eligible_for_rehire');
+        const output = document.getElementById('rehireSelection');
+
+        // Show the default selected option on load
+        output.textContent = "Selected: " + select.options[select.selectedIndex].text;
+
+        select.addEventListener('change', function () {
+          const selectedText = select.options[select.selectedIndex].text;
+          output.textContent = "Selected: " + selectedText;
+        });
+      });
+    </script>
+
+
+  </body>
+</html>
